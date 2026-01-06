@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology & Innovation | Cardio AI Global Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-purple: #8B5CF6;
+            --accent-gold: #FBBF24;
+            --accent-green: #10B981;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 10rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50 Q 25 25, 50 50 T 100 50" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/></svg>');
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            color: var(--primary-deep);
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-cta svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Overview Section */
+        .overview-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .overview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--neutral-mid);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Tech Stack Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .tech-card {
+            background: var(--neutral-light);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .tech-card:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.2rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.75rem;
+        }
+        
+        .tech-description {
+            color: var(--neutral-mid);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Platform Architecture */
+        .architecture-section {
+            padding: 6rem 2rem;
+            background: var(--neutral-light);
+        }
+        
+        .architecture-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            padding: 4rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+        
+        .layer {
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-teal);
+        }
+        
+        .layer:nth-child(1) {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(6, 182, 212, 0.1));
+        }
+        
+        .layer:nth-child(2) {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(139, 92, 246, 0.1));
+            border-left-color: var(--accent-purple);
+        }
+        
+        .layer:nth-child(3) {
+            background: linear-gradient(135deg, rgba(251, 113, 133, 0.05), rgba(251, 113, 133, 0.1));
+            border-left-color: var(--accent-coral);
+        }
+        
+        .layer:nth-child(4) {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.1));
+            border-left-color: var(--accent-green);
+        }
+        
+        .layer-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .layer-components {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .component-tag {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--neutral-dark);
+            font-weight: 500;
+        }
+        
+        /* Innovation Showcase */
+        .innovation-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .innovation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .innovation-card {
+            background: var(--neutral-light);
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .innovation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--bg-gradient);
+        }
+        
+        .innovation-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: var(--accent-teal);
+            opacity: 0.2;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-weight: 700;
+        }
+        
+        .innovation-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .innovation-description {
+            color: var(--neutral-mid);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .innovation-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .innovation-features li {
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            color: var(--neutral-dark);
+        }
+        
+        .innovation-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Tech Explorer CTA */
+        .explorer-section {
+            padding: 6rem 2rem;
+            background: var(--bg-gradient);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .explorer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .explorer-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+        
+        .explorer-content h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .explorer-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+        
+        .explorer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            color: var(--primary-deep);
+            padding: 1.5rem 3.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .explorer-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .explorer-cta svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--neutral-mid);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .explorer-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="cardio-ai-institute.html" class="logo">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="cardio-ai-institute.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="cardio-ai-institute.html#cailp">CAILP</a>
+                <a href="research-innovation.html">Research</a>
+                <a href="case-studies.html">Case Studies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Technology & Innovation</h1>
+            <p class="hero-subtitle">
+                Pioneering the next generation of cardiovascular AI through our Master Orchestrator-driven multi-agent system, advanced machine learning, and real-time clinical integration.
+            </p>
+            <a href="https://cardioai-tech-explorer.vercel.app/" class="hero-cta" target="_blank">
+                <span>Explore Our Technology</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview-section" style="background: var(--bg-gradient);">
+        <div class="overview-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Our Technology Stack</div>
+                <h2 class="section-title" style="color: white;">Comprehensive AI Platform</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Our technology platform integrates advanced AI capabilities through the Master Orchestrator—the central brain that coordinates specialized agents across the entire cardiovascular care continuum, from risk prediction to clinical decision support and outcome validation.
+                </p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">🤖</div>
+                    <h3 class="tech-title" style="color: white;">Multi-Agent AI</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Coordinated AI agents working collaboratively to provide comprehensive cardiovascular risk assessment and clinical recommendations.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">🧠</div>
+                    <h3 class="tech-title" style="color: white;">Deep Learning</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Advanced neural networks trained on millions of patient encounters for superior prediction accuracy.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">🔗</div>
+                    <h3 class="tech-title" style="color: white;">EHR Integration</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Seamless connectivity with Epic, Cerner, and other major electronic health record systems.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">⌚</div>
+                    <h3 class="tech-title" style="color: white;">IoMT Connectivity</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Real-time integration with wearable devices and remote monitoring systems for continuous surveillance.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">🖼️</div>
+                    <h3 class="tech-title" style="color: white;">Medical Imaging AI</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Computer vision algorithms for automated analysis of echocardiograms, CT, MRI, and X-ray studies.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">📊</div>
+                    <h3 class="tech-title" style="color: white;">Predictive Analytics</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Machine learning models for cardiovascular event prediction and patient risk stratification.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">🔒</div>
+                    <h3 class="tech-title" style="color: white;">Data Security</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        HIPAA-compliant infrastructure with end-to-end encryption and federated learning capabilities.
+                    </p>
+                </div>
+                
+                <div class="tech-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <div class="tech-icon">☁️</div>
+                    <h3 class="tech-title" style="color: white;">Cloud Infrastructure</h3>
+                    <p class="tech-description" style="color: rgba(255,255,255,0.85);">
+                        Scalable, cloud-native architecture supporting healthcare systems of all sizes globally.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Architecture -->
+    <section class="architecture-section" style="background: var(--primary-deep);">
+        <div class="architecture-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Platform Architecture</div>
+                <h2 class="section-title" style="color: white;">Master Orchestrator & Three-Layer System</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Our platform is built around the Master Orchestrator—the central brain that manages a sophisticated three-layer architecture, ensuring reliability, scalability, and clinical accuracy across diverse healthcare environments.
+                </p>
+            </div>
+            
+            <div class="architecture-diagram" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                <!-- Master Orchestrator Feature -->
+                <div style="text-align: center; margin-bottom: 3rem; padding: 3rem; background: var(--bg-gradient); border-radius: 20px; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg width=\"100\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"40\" stroke=\"rgba(255,255,255,0.1)\" fill=\"none\" stroke-width=\"2\"/></svg>'); opacity: 0.3;"></div>
+                    <div style="position: relative; z-index: 2;">
+                        <div style="display: inline-block; background: rgba(255,255,255,0.2); padding: 0.75rem 2rem; border-radius: 50px; margin-bottom: 1.5rem;">
+                            <span style="color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">Central Intelligence</span>
+                        </div>
+                        <h3 style="font-family: 'Libre Baskerville', serif; font-size: 2.5rem; color: white; margin-bottom: 1rem;">Master Orchestrator</h3>
+                        <p style="color: rgba(255,255,255,0.95); font-size: 1.2rem; line-height: 1.7; max-width: 800px; margin: 0 auto 2rem;">
+                            The Master Orchestrator serves as the <strong>central brain</strong> of our multi-agent system, coordinating all AI agents, managing data flow, prioritizing recommendations, and ensuring cohesive clinical decision support across the entire cardiovascular care continuum.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🧠</div>
+                                <div style="color: white; font-weight: 600; font-size: 0.95rem;">Intelligent<br>Coordination</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚡</div>
+                                <div style="color: white; font-weight: 600; font-size: 0.95rem;">Real-Time<br>Processing</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+                                <div style="color: white; font-weight: 600; font-size: 0.95rem;">Priority<br>Management</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔄</div>
+                                <div style="color: white; font-weight: 600; font-size: 0.95rem;">Continuous<br>Learning</div>
+                            </div>
+                        </div>
+                        <a href="https://cardioai-tech-explorer.vercel.app/" target="_blank" style="display: inline-block; margin-top: 2rem; background: white; color: var(--primary-deep); padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            See Master Orchestrator in Action →
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="layer" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.25)); border-left-color: var(--accent-teal);">
+                    <h3 class="layer-title" style="color: white;">
+                        <span>🎯</span>
+                        <span>Presentation Layer</span>
+                    </h3>
+                    <div class="layer-components">
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Clinician Dashboard</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Mobile Apps</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">EHR Integration</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Alert System</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Reporting Tools</span>
+                    </div>
+                </div>
+                
+                <div class="layer" style="background: linear-gradient(135deg, rgba(251, 113, 133, 0.15), rgba(251, 113, 133, 0.25)); border-left-color: var(--accent-coral);">
+                    <h3 class="layer-title" style="color: white;">
+                        <span>🔄</span>
+                        <span>Data Processing Layer</span>
+                    </h3>
+                    <div class="layer-components">
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Data Ingestion</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">ETL Pipeline</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Feature Engineering</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Model Inference</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Result Aggregation</span>
+                    </div>
+                </div>
+                
+                <div class="layer" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.25)); border-left-color: var(--accent-green);">
+                    <h3 class="layer-title" style="color: white;">
+                        <span>🗄️</span>
+                        <span>Data Sources Layer</span>
+                    </h3>
+                    <div class="layer-components">
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">EHR Systems</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Laboratory Data</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Imaging PACS</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Wearable Devices</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Genomic Data</span>
+                        <span class="component-tag" style="background: rgba(255,255,255,0.2); color: white;">Claims Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Orchestrator Deep Dive -->
+    <section class="overview-section" style="background: var(--bg-gradient);">
+        <div class="overview-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Central Intelligence System</div>
+                <h2 class="section-title" style="color: white;">Master Orchestrator: The Central Brain</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    At the heart of our multi-agent system is the Master Orchestrator—a sophisticated AI coordinator that manages communication, prioritizes insights, resolves conflicts, and delivers unified clinical recommendations from all specialized agents.
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; margin-top: 4rem;">
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="width: 70px; height: 70px; background: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary-deep); margin-bottom: 2rem;">🧠</div>
+                    <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.5rem; color: white; margin-bottom: 1rem;">Intelligent Agent Coordination</h3>
+                    <p style="color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem;">
+                        The Master Orchestrator dynamically manages the four specialized AI agents—Risk Calculator, External Validation, IoMT, and PACS—ensuring optimal coordination and information synthesis.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-gold); font-weight: 700;">✓</span>
+                            Real-time agent health monitoring
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-gold); font-weight: 700;">✓</span>
+                            Dynamic workload distribution
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-gold); font-weight: 700;">✓</span>
+                            Parallel processing optimization
+                        </li>
+                        <li style="padding-left: 2rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-gold); font-weight: 700;">✓</span>
+                            Failure detection and recovery
+                        </li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--accent-coral), var(--primary-mid)); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin-bottom: 2rem;">🎯</div>
+                    <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.5rem; color: white; margin-bottom: 1rem;">Conflict Resolution & Consensus</h3>
+                    <p style="color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem;">
+                        When agents produce conflicting recommendations, the Master Orchestrator employs sophisticated consensus algorithms to deliver clinically sound, unified guidance.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-coral); font-weight: 700;">✓</span>
+                            Evidence-based conflict resolution
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-coral); font-weight: 700;">✓</span>
+                            Weighted confidence scoring
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-coral); font-weight: 700;">✓</span>
+                            Clinical guideline alignment
+                        </li>
+                        <li style="padding-left: 2rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-coral); font-weight: 700;">✓</span>
+                            Transparent decision rationale
+                        </li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal)); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin-bottom: 2rem;">⚡</div>
+                    <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.5rem; color: white; margin-bottom: 1rem;">Context-Aware Prioritization</h3>
+                    <p style="color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem;">
+                        The Orchestrator understands clinical urgency and patient context, automatically prioritizing critical alerts and time-sensitive interventions.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: 700;">✓</span>
+                            Risk-stratified alert routing
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: 700;">✓</span>
+                            Acuity-based escalation
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: 700;">✓</span>
+                            Provider workflow integration
+                        </li>
+                        <li style="padding-left: 2rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: 700;">✓</span>
+                            Alert fatigue mitigation
+                        </li>
+                    </ul>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--accent-green), var(--accent-teal)); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; margin-bottom: 2rem;">🔄</div>
+                    <h3 style="font-family: 'Libre Baskerville', serif; font-size: 1.5rem; color: white; margin-bottom: 1rem;">Continuous Learning & Adaptation</h3>
+                    <p style="color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem;">
+                        The Master Orchestrator continuously learns from clinical outcomes, refining its coordination strategies and improving recommendation accuracy over time.
+                    </p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-green); font-weight: 700;">✓</span>
+                            Outcome-based optimization
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-green); font-weight: 700;">✓</span>
+                            Performance metric tracking
+                        </li>
+                        <li style="padding-left: 2rem; margin-bottom: 0.75rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-green); font-weight: 700;">✓</span>
+                            Adaptive coordination policies
+                        </li>
+                        <li style="padding-left: 2rem; position: relative; color: white;">
+                            <span style="position: absolute; left: 0; color: var(--accent-green); font-weight: 700;">✓</span>
+                            Self-improving algorithms
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="https://cardioai-tech-explorer.vercel.app/" target="_blank" style="display: inline-flex; align-items: center; gap: 1rem; background: white; color: var(--primary-deep); padding: 1.25rem 3rem; border-radius: 50px; font-size: 1.2rem; font-weight: 700; text-decoration: none; transition: all 0.3s; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <span>Explore Master Orchestrator Architecture</span>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 24px; height: 24px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Showcase -->
+    <section class="innovation-section" style="background: var(--primary-deep);">
+        <div class="innovation-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Key Innovations</div>
+                <h2 class="section-title" style="color: white;">Breakthrough Technologies</h2>
+            </div>
+            
+            <div class="innovation-grid">
+                <div class="innovation-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="innovation-number" style="color: var(--accent-teal); opacity: 0.3;">01</span>
+                    <h3 class="innovation-title" style="color: white;">Master Orchestrator-Driven Coordination</h3>
+                    <p class="innovation-description" style="color: rgba(255,255,255,0.85);">
+                        Unlike traditional single-model systems, our Master Orchestrator serves as the central brain that coordinates multiple specialized AI agents in real-time, each contributing domain-specific expertise while maintaining unified clinical guidance.
+                    </p>
+                    <ul class="innovation-features">
+                        <li style="color: white;">Central intelligence hub managing all agent interactions</li>
+                        <li style="color: white;">Dynamic agent prioritization based on clinical context</li>
+                        <li style="color: white;">Consensus-building algorithms for unified recommendations</li>
+                        <li style="color: white;">Continuous inter-agent learning and optimization</li>
+                        <li style="color: white;">Fault-tolerant architecture with redundancy</li>
+                    </ul>
+                </div>
+                
+                <div class="innovation-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="innovation-number" style="color: var(--accent-coral); opacity: 0.3;">02</span>
+                    <h3 class="innovation-title" style="color: white;">Federated Learning</h3>
+                    <p class="innovation-description" style="color: rgba(255,255,255,0.85);">
+                        Our federated learning infrastructure enables collaborative model training across institutions while maintaining complete data privacy and sovereignty.
+                    </p>
+                    <ul class="innovation-features">
+                        <li style="color: white;">On-premise model training without data sharing</li>
+                        <li style="color: white;">Privacy-preserving gradient aggregation</li>
+                        <li style="color: white;">Support for heterogeneous data sources</li>
+                        <li style="color: white;">Differential privacy guarantees</li>
+                    </ul>
+                </div>
+                
+                <div class="innovation-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="innovation-number" style="color: var(--accent-purple); opacity: 0.3;">03</span>
+                    <h3 class="innovation-title" style="color: white;">Explainable AI</h3>
+                    <p class="innovation-description" style="color: rgba(255,255,255,0.85);">
+                        Every AI recommendation comes with clear clinical reasoning, enabling clinicians to understand and trust the system's decision-making process.
+                    </p>
+                    <ul class="innovation-features">
+                        <li style="color: white;">SHAP and LIME-based feature attribution</li>
+                        <li style="color: white;">Visual explanation of risk factors</li>
+                        <li style="color: white;">Counterfactual scenario analysis</li>
+                        <li style="color: white;">Confidence intervals for all predictions</li>
+                    </ul>
+                </div>
+                
+                <div class="innovation-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                    <span class="innovation-number" style="color: var(--accent-green); opacity: 0.3;">04</span>
+                    <h3 class="innovation-title" style="color: white;">Continuous Validation</h3>
+                    <p class="innovation-description" style="color: rgba(255,255,255,0.85);">
+                        Built-in external validation monitoring ensures model performance remains consistent across diverse populations and evolving clinical practices.
+                    </p>
+                    <ul class="innovation-features">
+                        <li style="color: white;">Real-time performance monitoring dashboards</li>
+                        <li style="color: white;">Automated drift detection algorithms</li>
+                        <li style="color: white;">Subgroup fairness metrics tracking</li>
+                        <li style="color: white;">Trigger-based model retraining workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tech Explorer CTA -->
+    <section class="explorer-section">
+        <div class="explorer-content">
+            <span class="explorer-badge">Interactive Experience</span>
+            <h2>Experience Our Technology Firsthand</h2>
+            <p>
+                Explore our interactive technology platform to see how our multi-agent AI system works, understand the architecture, and visualize real-world clinical applications.
+            </p>
+            <a href="https://cardioai-tech-explorer.vercel.app/" class="explorer-cta" target="_blank">
+                <span>Launch Tech Explorer</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" style="background: var(--bg-gradient);">
+        <div class="stats-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">By The Numbers</div>
+                <h2 class="section-title" style="color: white;">Technology Impact</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: white;">15+</div>
+                    <div class="stat-label" style="color: rgba(255,255,255,0.85);">AI Models Deployed</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" style="color: white;">12</div>
+                    <div class="stat-label" style="color: rgba(255,255,255,0.85);">Imaging Modalities</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" style="color: white;">8</div>
+                    <div class="stat-label" style="color: rgba(255,255,255,0.85);">IoMT Platforms</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CardioAI Institute</h3>
+                    <p>
+                        Leading the global advancement of artificial intelligence in cardiovascular medicine through education, research, and innovation.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📍 Dublin, Ohio & San Francisco, CA<br>
+                        🌐 www.cardioailive.com<br>
+                        📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24575154544b565064474556404d4b454d484d52410a474b49">[email&#160;protected]</a><br>
+                        📞 +1 (614) 967-8728
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Overview</a></li>
+                        <li><a href="https://cardioai-leadership-program.vercel.app/" target="_blank">CAILP Application</a></li>
+                        <li><a href="https://cardioai-brochure.vercel.app/" target="_blank">Program Brochure</a></li>
+                        <li><a href="https://partnership-form-theta.vercel.app/" target="_blank">Partner with Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="research-innovation.html">Research</a></li>
+                        <li><a href="https://cardioailive.com/press-release" target="_blank">Publications</a></li>
+                        <li><a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a></li>
+                        <li><a href="https://cardioai-tech-explorer.vercel.app/" target="_blank">Tech Explorer</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/101103459/admin/dashboard/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Newsletter</a></li>
+                        <li><a href="https://research-contact-form.vercel.app/" target="_blank">Contact Research</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cardio AI Global Institute. All rights reserved. | <a href="https://cai-privacy.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Privacy Policy</a> | <a href="#" style="color: rgba(255,255,255,0.8);">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
